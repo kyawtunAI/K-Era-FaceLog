@@ -1,0 +1,25 @@
+{
+  "type": "function",
+  "function": {
+    "name": "late_ranking",
+    "description": "List employees with the most late arrivals between two dates. Read-only. Dates are YYYY-MM-DD.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "date_from": {
+          "type": "string",
+          "description": "First day, YYYY-MM-DD"
+        },
+        "date_to": {
+          "type": "string",
+          "description": "Last day, YYYY-MM-DD"
+        },
+        "limit": {
+          "type": "integer",
+          "description": "How many people to return"
+        }
+      },
+      "required": ["date_from", "date_to"]
+    }
+  }
+}

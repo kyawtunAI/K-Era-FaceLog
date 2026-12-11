@@ -42,3 +42,59 @@ Reports take manual work.
 ## Status
 
 Design draft, 12 Dec 2026. Not yet approved. No app code yet.
+
+## Local setup
+
+Run the M0 skeleton from a checkout of this repo. The design text above is unchanged.
+
+One command, with Docker:
+
+```bash
+docker compose up --build
+```
+
+- Web: http://localhost:3000
+- Liveness spike: http://localhost:3000/spike/liveness
+- API health: http://localhost:8000/api/v1/health
+
+The local database password in `docker-compose.yml` is only for that container.
+
+Without Docker:
+
+```bash
+python3 -m venv .venv
+. .venv/bin/activate
+pip install -r apps/api/requirements.txt -r apps/api/requirements-dev.txt
+cd apps/api && python scripts/download_models.py
+uvicorn app.main:app --host 0.0.0.0 --port 8000
+```
+
+In another shell, from `apps/web`: `npm ci` then `npm run dev`.
+
+Copy `.env.example` to `.env` when you have keys. Do not commit `.env`.
+
+### Groq tool-call check
+
+Start the API with `LLM_API_KEY` or `GROQ_API_KEY` set to a Groq free key (no card). Then:
+
+```bash
+python3 scripts/check_groq.py
+```
+
+The script prints PASS or FAIL, the HTTP status, latency, and the model. It does not read the key. The API does.
+
+This check was not run against a deployed Vercel API. After the API project `kera-facelog-ai-api` (root directory `apps/api`) is deployed, with `LLM_API_KEY`, `LLM_BASE_URL`, and `LLM_MODEL` set on that project:
+
+```bash
+API_URL=https://kera-facelog-ai-api.vercel.app python3 scripts/check_groq.py
+```
+
+### Google Sheet check
+
+Share a test Sheet with the service account, then:
+
+```bash
+GOOGLE_SA_JSON='...' GOOGLE_TEST_SHEET_ID='...' python3 scripts/check_google_sheet.py
+```
+
+That needs the packages in `apps/api/requirements.txt`. It was not run here (no service account).
