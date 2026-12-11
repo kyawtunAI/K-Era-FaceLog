@@ -14,27 +14,35 @@ Rules for every task:
 
 **T0.1 Repo skeleton.** Monorepo `kyawtunAI/K-Era-FaceLog`: `apps/web`, `apps/api`, `supabase/`, `eval/`, `docs/`. README stub, `.gitignore`, `.env.example`, MIT license.
 Done when: repo has the folders and `.env.example` lists every env var from architecture.md.
+Done.
 
 **T0.2 CI.** GitHub Actions: ruff + pytest for `apps/api`; lint + typecheck + build for `apps/web`.
 Done when: a PR shows both checks green.
+Done.
 
 **T0.3 Supabase project.** Create free project (region Singapore). Enable pgvector. Turn on Google and email+password sign-in (email confirm off) and anonymous sign-in.
 Done when: `select '[1,2]'::vector` works, and a test user can sign in with Google on localhost.
+Missing: no Supabase project yet, so the vector query and Google sign-in on localhost were not run.
 
 **T0.4 Vercel projects.** `kera-facelog-ai-web` (root `apps/web`) and `kera-facelog-ai-api` (root `apps/api`, FastAPI) on Vercel Hobby. `GET /api/v1/health` returns `{ok:true}`.
 Done when: both deploy from `main`, health URL works.
+Missing: neither Vercel project is deployed, so the live health URL was not checked.
 
 **T0.5 Spike: face models on Vercel.** Build script downloads YuNet, SFace, MiniFASNet (pinned URLs + SHA-256). Endpoint `/api/v1/spike/face` takes 3 JPEGs and returns detect + embed + anti-spoof timings.
 Done when: bundle < 500 MB; warm server time for 3 frames ≤ 1.5 s; cold start time written in the PR.
+Missing: bundle size, warm time, and cold start were not measured on Vercel.
 
 **T0.6 Spike: Groq free API.** Make a Groq account with no card. Call `openai/gpt-oss-120b` with one tool and a Burmese question.
 Done when: the call works from the deployed API on Vercel (Kyaw is in Thailand, so no Myanmar region check is needed); the answer and token count are pasted in the PR. If it fails, stop and tell Architect (plan B: OpenRouter free).
+Missing: the tool call has not been run from the deployed API, and the answer and token count are not in a PR.
 
 **T0.7 Google service account.** Google Cloud project (no billing), enable Sheets API, create service account, put JSON in env `GOOGLE_SA_JSON`.
 Done when: a test script appends a row to a test Sheet shared with the service account.
+Missing: no service account yet, so the script has not appended a row.
 
 **T0.8 Spike: MediaPipe on phones.** Page `/spike/liveness` shows blink and yaw values live.
 Done when: works on one iPhone (Safari) and one cheap Android (Chrome); FPS for each written in the PR.
+Missing: not run on an iPhone or a cheap Android, and no phone FPS is written in a PR.
 
 ## M1. Data, auth, company
 
