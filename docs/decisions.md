@@ -79,12 +79,12 @@ Sources:
 
 | Provider | Card? | Free limits (Dec 2026) | Tool calling | Notes |
 | --- | --- | --- | --- | --- |
-| **Groq** | No | gpt-oss-120b: 30 RPM, 1,000 RPD, 8k TPM, 200k TPD | Yes | Fastest. Llama 3.3 70B left the free plan in Aug 2026. No public country block list; terms follow US export law. Myanmar is not under full US sanctions, but we must test sign-up and a call from Kyaw's location in M0. |
+| **Groq** | No | gpt-oss-120b: 30 RPM, 1,000 RPD, 8k TPM, 200k TPD | Yes | Fastest. Llama 3.3 70B left the free plan in Aug 2026. No public country block list; terms follow US export law. Kyaw is in Thailand, where Groq works. All LLM calls go from the Vercel server, so the employees' location does not matter. M0 still checks a real tool call. |
 | OpenRouter | No | `:free` models: 20 RPM, 50 requests/day (1,000/day only after buying $10 credits) | Some models | Good fallback only; 50/day is small. |
 | Cerebras | **Yes** (since mid-2026) | $5 trial, 30 days | Yes | Rejected: needs a card, not permanent. |
 | GitHub Models | – | – | – | Rejected: retired 30 July 2026. |
-| Mistral (Free mode) | No, needs phone number | Small, rate-limited | Yes | Possible plan C. Weak Burmese. Phone check may not accept a Myanmar number. |
-| Google Gemini | – | – | – | Rejected: not offered in Myanmar. |
+| Mistral (Free mode) | No, needs phone number | Small, rate-limited | Yes | Possible plan C. Weak Burmese. Needs a phone check. |
+| Google Gemini | – | – | – | Not chosen for the MVP. The brief said it is not offered in Myanmar, but Kyaw is in Thailand, so it can be a later fallback. |
 
 Agent: LangGraph `create_react_agent` with 7 fixed read-only tools, max 4 rounds. Small and in Kyaw's usual stack. No free-form SQL. Numbers only from tool results. See ai-design.md B.
 

@@ -347,12 +347,12 @@ Tab `Attendance`: Date | Employee ID | Name | Department | Arrival | Leaving | S
 | Next.js web | Vercel Hobby | Free, no card, best Next.js host, fast CDN; non-commercial use is allowed. |
 | FastAPI API | Vercel Hobby Python functions | No sleep (cold start is seconds, not a minute like Render free) and 2 GB / 1 vCPU, enough for small face models. |
 | DB, Auth, files | Supabase free | Postgres + pgvector + Auth + Storage in one free project, no card. |
-| LLM | Groq free | No card, fast, has tool calling, open to Myanmar users as far as we know (check in M0). |
+| LLM | Groq free | No card, fast, has tool calling, Kyaw is in Thailand, where Groq works. Calls go from the Vercel server, so where employees are does not matter. |
 | Cron | GitHub Actions | Free for public repos; Vercel Hobby cron runs only once a day. |
 | Code | GitHub `kyawtunAI/K-Era-FaceLog` (public) | Portfolio, free Actions. |
 | Face models | Bundled into the API at build time | No extra service. |
 
-Not used: Render free (0.1 CPU, 512 MB, ~1 min cold start, too slow for face work in 5 s), Hugging Face Docker Spaces (now need a paid plan), Cerebras (now needs a card), GitHub Models (retired July 2026), Gemini (not offered in Myanmar).
+Not used: Render free (0.1 CPU, 512 MB, ~1 min cold start, too slow for face work in 5 s), Hugging Face Docker Spaces (now need a paid plan), Cerebras (now needs a card), GitHub Models (retired July 2026), Gemini (not chosen for the MVP; Kyaw is in Thailand, so it can be a later fallback).
 
 ## 12. Free-tier limits we must stay under
 

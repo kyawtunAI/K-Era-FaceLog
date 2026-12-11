@@ -27,8 +27,8 @@ Done when: both deploy from `main`, health URL works.
 **T0.5 Spike: face models on Vercel.** Build script downloads YuNet, SFace, MiniFASNet (pinned URLs + SHA-256). Endpoint `/api/v1/spike/face` takes 3 JPEGs and returns detect + embed + anti-spoof timings.
 Done when: bundle < 500 MB; warm server time for 3 frames ≤ 1.5 s; cold start time written in the PR.
 
-**T0.6 Spike: Groq from Myanmar.** Make a Groq account with no card. Call `openai/gpt-oss-120b` with one tool and a Burmese question.
-Done when: call works from Kyaw's location; the answer and token count are pasted in the PR. If it fails, stop and tell Architect (plan B: OpenRouter free).
+**T0.6 Spike: Groq free API.** Make a Groq account with no card. Call `openai/gpt-oss-120b` with one tool and a Burmese question.
+Done when: the call works from the deployed API on Vercel (Kyaw is in Thailand, so no Myanmar region check is needed); the answer and token count are pasted in the PR. If it fails, stop and tell Architect (plan B: OpenRouter free).
 
 **T0.7 Google service account.** Google Cloud project (no billing), enable Sheets API, create service account, put JSON in env `GOOGLE_SA_JSON`.
 Done when: a test script appends a row to a test Sheet shared with the service account.
