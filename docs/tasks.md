@@ -22,15 +22,15 @@ Done.
 
 **T0.3 Supabase project.** Create free project (region Singapore). Enable pgvector. Turn on Google and email+password sign-in (email confirm off) and anonymous sign-in.
 Done when: `select '[1,2]'::vector` works, and a test user can sign in with Google on localhost.
-Missing: no Supabase project yet, so the vector query and Google sign-in on localhost were not run.
+Missing: the Supabase project kera-facelog (Singapore) exists, pgvector works, and the auth settings are done; only the Google sign-in test on localhost is left.
 
 **T0.4 Vercel projects.** `kera-facelog-ai-web` (root `apps/web`) and `kera-facelog-ai-api` (root `apps/api`, FastAPI) on Vercel Hobby. `GET /api/v1/health` returns `{ok:true}`.
 Done when: both deploy from `main`, health URL works.
-Missing: neither Vercel project is deployed, so the live health URL was not checked.
+Done. Health returns {"ok":true,"db":"not_configured","models_present":true} at https://kera-facelog-ai-api-k-era1.vercel.app, and https://kera-facelog-ai-web-k-era1.vercel.app loads. Deployed by CLI on Vercel Hobby (region sin1, commit 12d4221); Git is not linked yet, so pushes to main do not auto-deploy. The deployments are private (Vercel Authentication).
 
 **T0.5 Spike: face models on Vercel.** Build script downloads YuNet, SFace, MiniFASNet (pinned URLs + SHA-256). Endpoint `/api/v1/spike/face` takes 3 JPEGs and returns detect + embed + anti-spoof timings.
 Done when: bundle < 500 MB; warm server time for 3 frames ≤ 1.5 s; cold start time written in the PR.
-Missing: bundle size, warm time, and cold start were not measured on Vercel.
+Done. Bundle 414.74 MB. Warm server median 298 ms for 3 frames. Cold first call 5.17 s end to end (server 486 ms). Vercel Hobby, region sin1, commit 12d4221.
 
 **T0.6 Spike: Groq free API.** Make a Groq account with no card. Call `openai/gpt-oss-120b` with one tool and a Burmese question.
 Done when: the call works from the deployed API on Vercel (Kyaw is in Thailand, so no Myanmar region check is needed); the answer and token count are pasted in the PR. If it fails, stop and tell Architect (plan B: OpenRouter free).

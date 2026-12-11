@@ -7,8 +7,9 @@ This script does not take the key.
 Local:
     python3 scripts/check_groq.py
 
-After the API is deployed (this repo does not deploy it):
-    API_URL=https://kera-facelog-ai-api.vercel.app python3 scripts/check_groq.py
+Deployed API (private; Vercel Authentication). A 401 means set
+VERCEL_AUTOMATION_BYPASS_SECRET, sent as x-vercel-protection-bypass:
+    API_URL=https://kera-facelog-ai-api-k-era1.vercel.app python3 scripts/check_groq.py
 
 Prints PASS or FAIL, the API status, the Groq status, latency, and the model.
 """
@@ -76,10 +77,19 @@ def format_report(
     return "\n".join(lines)
 
 
+def protection_headers() -> dict[str, str]:
+    """Bypass header for a deployment behind Vercel Authentication. Empty if unset."""
+    secret = os.environ.get("VERCEL_AUTOMATION_BYPASS_SECRET", "").strip()
+    if not secret:
+        return {}
+    return {"x-vercel-protection-bypass": secret}
+
+
 def main() -> int:
     base = os.environ.get("API_URL", "http://127.0.0.1:8000").rstrip("/")
     url = base + "/api/v1/spike/groq"
-    request = urllib.request.Request(url, data=b"", method="POST")
+    headers = protection_headers()
+    request = urllib.request.Request(url, data=b"", method="POST", headers=headers)
     started = time.perf_counter()
     try:
         with urllib.request.urlopen(request, timeout=90) as response:
@@ -92,15 +102,19 @@ def main() -> int:
         print(format_report(None, None, None, str(exc.reason)))
         return 1
     api_latency_ms = (time.perf_counter() - started) * 1000
+    auth_reason = None
+    if api_status == 401 and "x-vercel-protection-bypass" not in headers:
+        auth_reason = "401 from Vercel Authentication; set VERCEL_AUTOMATION_BYPASS_SECRET"
     try:
         body = json.loads(raw)
     except json.JSONDecodeError:
-        print(format_report(api_status, api_latency_ms, None, "response was not JSON"))
+        reason = auth_reason or "response was not JSON"
+        print(format_report(api_status, api_latency_ms, None, reason))
         return 1
     if not isinstance(body, dict):
         print(format_report(api_status, api_latency_ms, None, "response was not a JSON object"))
         return 1
-    print(format_report(api_status, api_latency_ms, body, None))
+    print(format_report(api_status, api_latency_ms, body, auth_reason))
     return 0 if judge(api_status, body) else 1
 
 

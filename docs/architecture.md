@@ -257,7 +257,7 @@ Size check: 150 employees × 5 embeddings × 128 floats ≈ 0.4 MB. 3,000 events
 
 ## 7. API endpoints
 
-Base: `https://kera-facelog-ai-api.vercel.app/api/v1`. Auth: `Authorization: Bearer <Supabase JWT>` unless noted. Errors: `{error: {code, message}}`.
+Base: `https://kera-facelog-ai-api-k-era1.vercel.app/api/v1`. The deployment is private (Vercel Authentication). Auth: `Authorization: Bearer <Supabase JWT>` unless noted. Errors: `{error: {code, message}}`.
 
 ### Public and system
 | Method | Path | Who | What |

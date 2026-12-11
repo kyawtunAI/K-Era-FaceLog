@@ -83,10 +83,10 @@ python3 scripts/check_groq.py
 
 The script prints PASS or FAIL, the HTTP status, latency, and the model. It does not read the key. The API does.
 
-This check was not run against a deployed Vercel API. After the API project `kera-facelog-ai-api` (root directory `apps/api`) is deployed, with `LLM_API_KEY`, `LLM_BASE_URL`, and `LLM_MODEL` set on that project:
+The deployed API is private (Vercel Authentication): https://kera-facelog-ai-api-k-era1.vercel.app. The web app is https://kera-facelog-ai-web-k-era1.vercel.app. If the script prints api_http_status 401, set `VERCEL_AUTOMATION_BYPASS_SECRET` (sent as `x-vercel-protection-bypass`). The Groq key is not on Vercel yet.
 
 ```bash
-API_URL=https://kera-facelog-ai-api.vercel.app python3 scripts/check_groq.py
+API_URL=https://kera-facelog-ai-api-k-era1.vercel.app python3 scripts/check_groq.py
 ```
 
 ### Google Sheet check

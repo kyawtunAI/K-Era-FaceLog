@@ -5,10 +5,12 @@ import subprocess
 import sys
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from check_groq import format_report, judge  # noqa: E402
+from check_groq import format_report, judge, protection_headers  # noqa: E402
 
 
 def test_judge_pass() -> None:
@@ -46,6 +48,13 @@ def test_judge_fail_without_tool() -> None:
     }
     assert judge(200, body) is False
     assert format_report(200, 5, body, None).startswith("RESULT: FAIL")
+
+
+def test_protection_header_is_optional(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv("VERCEL_AUTOMATION_BYPASS_SECRET", raising=False)
+    assert protection_headers() == {}
+    monkeypatch.setenv("VERCEL_AUTOMATION_BYPASS_SECRET", "secret-value")
+    assert protection_headers() == {"x-vercel-protection-bypass": "secret-value"}
 
 
 def test_google_sheet_check_missing_env() -> None:
