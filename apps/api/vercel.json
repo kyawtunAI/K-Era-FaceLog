@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "python scripts/download_models.py",
+  "functions": {
+    "app/main.py": {
+      "maxDuration": 60,
+      "includeFiles": "{models,prompts}/**"
+    }
+  }
+}

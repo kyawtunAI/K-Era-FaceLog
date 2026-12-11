@@ -1,0 +1,29 @@
+{
+  "home": {
+    "title": "K-Era FaceLog AI",
+    "description": "Face check-in for a small company.",
+    "body": "The office screen shows a QR code. An employee scans it with their phone. The server matches the face and writes a row to a Google Sheet.",
+    "livenessLink": "Open the liveness spike",
+    "apiHealth": "API health: {url}"
+  },
+  "liveness": {
+    "title": "Liveness spike",
+    "intro": "This page shows blink and head-turn (yaw) from the camera. It does not upload or save the picture.",
+    "start": "Start camera",
+    "stop": "Stop camera",
+    "blinkLeft": "Blink left",
+    "blinkRight": "Blink right",
+    "yaw": "Yaw (degrees)",
+    "fps": "Frames per second",
+    "faces": "Faces",
+    "delegate": "Delegate",
+    "noValue": "—",
+    "statusIdle": "Camera is off.",
+    "statusLoading": "Loading the face model.",
+    "statusRunning": "Camera is on.",
+    "cameraError": "The camera did not start. Allow camera access, or open this page on a phone.",
+    "modelError": "The face model did not load.",
+    "noFace": "No face in the frame.",
+    "phoneNote": "Phone checks are not recorded yet. On an iPhone (Safari) and a cheap Android phone (Chrome), write down the frames per second, and whether the blink and yaw numbers move when you blink and turn your head."
+  }
+}

@@ -1,0 +1,46 @@
+# One command from the repo root: docker compose up --build
+# Web http://localhost:3000  API http://localhost:8000/api/v1/health
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: facelog
+      POSTGRES_PASSWORD: facelog
+      POSTGRES_DB: facelog
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./supabase/migrations:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U facelog -d facelog"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  api:
+    build: ./apps/api
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql://facelog:facelog@db:5432/facelog
+      LLM_BASE_URL: ${LLM_BASE_URL:-https://api.groq.com/openai/v1}
+      LLM_MODEL: ${LLM_MODEL:-openai/gpt-oss-120b}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      QR_SECRET: ${QR_SECRET:-local-dev-only}
+      CRON_SECRET: ${CRON_SECRET:-local-dev-only}
+      WEB_ORIGIN: http://localhost:3000
+      GOOGLE_SA_JSON: ${GOOGLE_SA_JSON:-}
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    build:
+      context: ./apps/web
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:8000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api

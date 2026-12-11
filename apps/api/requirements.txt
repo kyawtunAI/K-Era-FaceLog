@@ -1,0 +1,10 @@
+fastapi==0.167.0
+uvicorn==0.56.0
+python-multipart==0.0.34
+pydantic==2.14.4
+opencv-python-headless==5.1.0.95
+numpy==2.5.5
+psycopg[binary]==3.3.10
+httpx==0.29.0
+google-auth==2.63.5
+google-api-python-client==2.204.1
