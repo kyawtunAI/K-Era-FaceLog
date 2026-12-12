@@ -21,8 +21,8 @@ jobs:
             apps/api/requirements.txt
             apps/api/requirements-dev.txt
       - run: pip install -r requirements.txt -r requirements-dev.txt
-      - run: ruff check . ../../scripts
-      - run: ruff format --check . ../../scripts
+      - run: ruff check .
+      - run: ruff format --check .
       - run: pytest
 
   web:

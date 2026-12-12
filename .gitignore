@@ -9,3 +9,9 @@ __pycache__/
 *.onnx
 .DS_Store
 .vercel
+/docs/
+/scripts/
+/eval/
+apps/web/AGENTS.md
+CLAUDE.md
+AGENTS.md
